@@ -1,4 +1,4 @@
-"""EXERCISE: write the two BM25 functions yourself.
+"""EXERCISE (completed): the two BM25 functions.
 
 How to use this file:
 
@@ -14,7 +14,7 @@ How to use this file:
 Only ``math`` is needed. Do not import from ``tinyrank`` here.
 """
 
-import math  # noqa: F401  (you will need math.log)
+import math
 
 
 def idf(n_docs: int, doc_freq: int) -> float:
@@ -30,7 +30,7 @@ def idf(n_docs: int, doc_freq: int) -> float:
 
     The result is never negative.
     """
-    raise NotImplementedError
+    return math.log(1.0 + (n_docs - doc_freq + 0.5) / (doc_freq + 0.5))
 
 
 def term_score(
@@ -54,4 +54,6 @@ def term_score(
     k1          how fast repeated words stop helping (typical 1.5)
     b           how much long documents are punished, from 0 to 1 (typical 0.75)
     """
-    raise NotImplementedError
+    length_ratio = doc_len / avg_doc_len
+    norm = k1 * (1.0 - b + b * length_ratio)
+    return idf_value * tf * (k1 + 1.0) / (tf + norm)
