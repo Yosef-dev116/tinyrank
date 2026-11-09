@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tinyrank"
+version = "0.1.0"
+description = "A small BM25 keyword search and Reciprocal Rank Fusion library, written from scratch with no dependencies."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Yosef Mekonnen" }]
+keywords = ["bm25", "search", "information-retrieval", "rank-fusion", "rrf", "learning"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Education",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Text Processing :: Indexing",
+    "Typing :: Typed",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest", "rank_bm25", "build", "twine"]
+
+[project.urls]
+Homepage = "https://github.com/Yosef-dev116/tinyrank"
+Repository = "https://github.com/Yosef-dev116/tinyrank"
+Issues = "https://github.com/Yosef-dev116/tinyrank/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+tinyrank = ["py.typed"]
+
+[tool.pytest.ini_options]
+# The exercise tests fail until the student fills in the stubs, so keep them out of the default run.
+testpaths = ["tests"]
