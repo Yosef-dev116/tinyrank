@@ -66,11 +66,16 @@ Run on 2026-11-08, on a MacBook with an Apple M2 chip and 16 GB of memory. Pytho
 
 Data: the 408 chunks in `data/chunks.json` and the 18 questions in `eval/questions.json` from [fastapi-docs-rag](https://github.com/Yosef-dev116/fastapi-docs-rag). Both libraries used `tinyrank.tokenize` and `k1=1.5, b=0.75`. Timings include tokenizing. The script is `benchmarks/compare_rank_bm25.py`.
 
+Agreement between the two libraries:
+
+- Mean top-5 overlap: 0.822. For each question I counted the chunk ids that both libraries returned in their top 5, divided by the larger result count, then averaged over the 18 questions.
+- Top-1 result identical: 16 of 18 questions.
+- Expected source file in the top 5, on the 15 answerable questions: 13 of 15 for both libraries.
+
+Speed:
+
 | Measure | tinyrank | rank_bm25 |
 |---|---|---|
-| Mean top-5 overlap with the other library | 0.822 | 0.822 |
-| Top-1 result identical | 16 of 18 questions | 16 of 18 questions |
-| Expected source in top 5 (15 answerable questions) | 13 of 15 | 13 of 15 |
 | Index build time, 408 chunks (best of 10 runs) | 22.2 ms | 22.0 ms |
 | Index build time (mean of 10 runs) | 24.9 ms | 23.0 ms |
 | Mean time per query (top 5) | 0.611 ms | 0.598 ms |
