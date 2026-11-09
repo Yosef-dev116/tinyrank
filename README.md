@@ -58,7 +58,7 @@ Ties in `search` are broken by lower doc id. Ties in `reciprocal_rank_fusion` ke
 - No stopword list. Common words are not removed. BM25's idf already gives them a low weight.
 - The tokenizer is one regex. It does not handle languages that do not put spaces between words, such as Chinese or Japanese.
 - Everything is in memory. There is no saving to disk and no removing or updating documents.
-- It is pure Python and not made for huge corpora. It is fine for thousands of documents. I have not tested it on millions.
+- It is pure Python and not made for huge corpora. I tested it on 408 documents. I have not tested larger corpora.
 
 ## Benchmark
 
